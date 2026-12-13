@@ -38,7 +38,7 @@ use crate::amf0;
 ///
 /// An empty [`ColorInfo`] (`ColorInfo::default()`) encodes to an empty
 /// AMF0 object, which per spec resets the player's color state — the
-/// same semantics as [`write_ex_video_color_info_reset`] below
+/// same semantics as [`write_ex_video_color_info_reset`](crate::tag::write_ex_video_color_info_reset) below
 /// (Undefined value).
 #[derive(Clone, Debug, Default, PartialEq)]
 #[non_exhaustive]

@@ -13,7 +13,7 @@
 //!
 //! # On-the-wire layout
 //!
-//! The Ex tag *header* already carries the [`AvMultitrackType`] (UB[4],
+//! The Ex tag *header* already carries the [`AvMultitrackType`] (`UB[4]`,
 //! parsed by [`crate::ex_audio::ExAudioTagHeader`] /
 //! [`crate::ex_video::ExVideoTagHeader`]) and, for the
 //! `OneTrack` / `ManyTracks` modes, a single shared `FourCc`. The body
@@ -51,7 +51,7 @@ use std::ops::Range;
 
 use oxideav_core::{Error, Result};
 
-/// `AvMultitrackType` (UB[4]). Shared by the audio and video Ex
+/// `AvMultitrackType` (`UB[4]`). Shared by the audio and video Ex
 /// pipelines — the same enum is read off the multitrack outer header in
 /// both [`crate::ex_audio`] and [`crate::ex_video`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -399,7 +399,7 @@ const MAX_TRACK_PAYLOAD: usize = 0x00FF_FFFF;
 ///   `sizeOfTrack` to delimit a second);
 /// * `tracks` is empty for a non-`OneTrack` mode (a multitrack body with no
 ///   tracks cannot be parsed back — `split_tracks` always yields ≥ 1);
-/// * any non-`OneTrack` track's payload exceeds [`MAX_TRACK_PAYLOAD`]
+/// * any non-`OneTrack` track's payload exceeds `MAX_TRACK_PAYLOAD`
 ///   (`0x00FF_FFFF`), which would overflow the UI24 `sizeOfTrack`.
 pub fn join_tracks(mt_type: AvMultitrackType, tracks: &[JoinTrack]) -> Result<Vec<u8>> {
     if let AvMultitrackType::Reserved(_) = mt_type {

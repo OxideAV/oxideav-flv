@@ -3,7 +3,7 @@
 //! `enhanced-rtmp-v2` §"Reconnect Request", §"Detailed Overview of the
 //! onStatus Command for NetConnection").
 //!
-//! Legacy [RTMP] left `onStatus` largely undocumented; E-RTMP formalises
+//! Legacy \[RTMP\] left `onStatus` largely undocumented; E-RTMP formalises
 //! it and extends it with a new `NetConnection.Connect.ReconnectRequest`
 //! status event a server uses to ask a client to move to another server
 //! instance (live-server updates, geolocation / load-balancing remaps).

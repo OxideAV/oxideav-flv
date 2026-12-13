@@ -142,7 +142,7 @@ pub enum ExPacketType {
     Metadata,
     /// `5` — bitstream wrapped in MPEG-2 TS framing (AV1).
     Mpeg2TsSequenceStart,
-    /// `6` — multitrack mode (v2 only). Followed by a UB[4]
+    /// `6` — multitrack mode (v2 only). Followed by a `UB[4]`
     /// AvMultitrackType + per-track FourCc.
     Multitrack,
     /// `7` — ModEx (v2 only). Followed by a length-prefixed modifier
@@ -227,7 +227,7 @@ impl VideoCommand {
     }
 }
 
-/// `VideoPacketModExType` (UB[4] following the ModEx blob).
+/// `VideoPacketModExType` (`UB[4]` following the ModEx blob).
 ///
 /// Re-exported from [`crate::mod_ex`] so the video-side public API
 /// keeps a name local to ex_video while sharing the actual enum with
@@ -287,7 +287,7 @@ pub struct ExVideoTagHeader {
     /// `frame_type == Command && packet_type != Metadata`. Per
     /// enhanced-rtmp-v2 §`Extended VideoTagHeader` the body carries
     /// exactly one UI8 in that case and no further codec payload —
-    /// [`bytes_consumed`] is advanced past it so callers see an empty
+    /// `bytes_consumed` is advanced past it so callers see an empty
     /// `body[bytes_consumed..]`. `None` for every non-command tag.
     pub video_command: Option<VideoCommand>,
 }

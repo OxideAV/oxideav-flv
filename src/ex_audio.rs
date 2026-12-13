@@ -19,7 +19,7 @@
 //!
 //! 1. Zero or more `ModEx` (`AudioPacketType = 7`) headers — each is a
 //!    length-prefixed modifier blob followed by a fresh `AudioPacketType`
-//!    UB[4]. The only currently-defined modifier is `TimestampOffsetNano`
+//!    `UB[4]`. The only currently-defined modifier is `TimestampOffsetNano`
 //!    (`AudioPacketModExType = 0`) which carries a 3-byte UI24 storing
 //!    a sub-millisecond offset (0..999_999 ns).
 //! 2. If the final `AudioPacketType` is `Multitrack` (5): a `UB[4]
@@ -101,7 +101,7 @@ pub enum ExAudioPacketType {
     /// `6` — reserved.
     Reserved6,
     /// `7` — ModEx. Followed by a length-prefixed modifier payload
-    /// then a fresh `AudioPacketType` UB[4]. ModEx can chain.
+    /// then a fresh `AudioPacketType` `UB[4]`. ModEx can chain.
     ModEx,
     /// `>= 8` — reserved for future extensions.
     Reserved(u8),
@@ -140,14 +140,14 @@ impl ExAudioPacketType {
     }
 }
 
-/// `AudioPacketModExType` (UB[4] following the ModEx blob).
+/// `AudioPacketModExType` (`UB[4]` following the ModEx blob).
 ///
 /// Re-exported from [`crate::mod_ex`] so the audio-side public API
 /// keeps its historical name while the actual enum lives next to the
 /// shared ModEx walker.
 pub use crate::mod_ex::AudioPacketModExType;
 
-/// `AvMultitrackType` (UB[4]). Shared with ExVideo (same enum on the
+/// `AvMultitrackType` (`UB[4]`). Shared with ExVideo (same enum on the
 /// wire); the canonical definition + per-track body splitter live in
 /// [`crate::multitrack`]. Re-exported here so the audio-side public API
 /// keeps its historical path.

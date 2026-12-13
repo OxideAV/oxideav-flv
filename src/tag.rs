@@ -45,7 +45,7 @@ impl TagType {
         }
     }
 
-    /// The `TagType` UB[5] wire value (spec §E.4.1): `8` audio, `9`
+    /// The `TagType` `UB[5]` wire value (spec §E.4.1): `8` audio, `9`
     /// video, `18` script data. Inverse of [`TagType::from_u8`].
     pub fn to_u8(self) -> u8 {
         match self {
@@ -721,7 +721,7 @@ pub fn write_video_info_command_tag<W: Write + ?Sized>(
 // avc1 / vvc1 video and Opus / fLaC / ac-3 / ec-3 / .mp3 / mp4a audio).
 
 /// Write a fully-formed Enhanced-RTMP video tag from an
-/// [`ExVideoTagHeader`] and a codec-specific payload.
+/// [`ExVideoTagHeader`](crate::ex_video::ExVideoTagHeader) and a codec-specific payload.
 ///
 /// `payload` is the bytes that follow the ExHeader on the wire:
 ///
@@ -729,7 +729,7 @@ pub fn write_video_info_command_tag<W: Write + ?Sized>(
 ///   `AV1CodecConfigurationRecord`, `HEVCDecoderConfigurationRecord`, …).
 /// * For `CodedFrames` — one or more coded frames. NOTE: the SI24
 ///   `CompositionTimeOffset` for HEVC / VVC / AVC is emitted by
-///   [`ExVideoTagHeader::to_bytes`] from `header.composition_time_offset_ms`,
+///   [`ExVideoTagHeader::to_bytes`](crate::ex_video::ExVideoTagHeader::to_bytes) from `header.composition_time_offset_ms`,
 ///   so `payload` must *not* include it.
 /// * For `CodedFramesX` — coded frames with no CTO byte slot.
 /// * For `Metadata` — AMF-encoded `["colorInfo", Object]` (or future
@@ -752,7 +752,7 @@ pub fn write_ex_video_tag<W: Write + ?Sized>(
 }
 
 /// Write a fully-formed Enhanced-RTMP audio tag from an
-/// [`ExAudioTagHeader`] and a codec-specific payload.
+/// [`ExAudioTagHeader`](crate::ex_audio::ExAudioTagHeader) and a codec-specific payload.
 ///
 /// `payload` follows the ExHeader on the wire:
 ///
@@ -1407,7 +1407,7 @@ pub fn audio_codec_id_str(id: u8) -> String {
 ///
 /// * a legacy 4-bit `SoundFormat` value (E.4.2.1) — routed through
 ///   [`audio_codec_id_str`];
-/// * a packed [FourCC] UI32 stamped via `makeFourCc()` — e.g.
+/// * a packed `FourCC` UI32 stamped via `makeFourCc()` — e.g.
 ///   `"Opus" == 0x4F707573 == 1_332_770_163` — routed through
 ///   [`crate::ex_audio::fourcc_audio_codec_id_str`] so it resolves to
 ///   the same `"opus"` / `"flac"` / `"ac3"` / … string the wire-side
@@ -1445,7 +1445,7 @@ pub enum FrameType {
     Inter,
     DisposableInter,
     GeneratedKey,
-    /// Per E.4.3.1 "video info/command frame" — body[1] is a UI8 command
+    /// Per E.4.3.1 "video info/command frame" — `body[1]` is a UI8 command
     /// byte, not codec data. Commands defined: `0` = start of client-side
     /// seeking video sequence, `1` = end. The flag is surfaced so the
     /// demuxer can route the tag away from the decoder (no codec on
@@ -1555,7 +1555,7 @@ impl VideoTagHeader {
 
 // ---- encrypted-tag (Annex F) preamble parser -----------------------------
 
-/// Parsed [`EncryptionTagHeader`] + [`FilterParams`] preamble of an
+/// Parsed `EncryptionTagHeader` + `FilterParams` preamble of an
 /// encrypted FLV tag (spec Annex F.3.1 / F.3.2).
 ///
 /// Layout when the `Filter` bit of the [`TagHeader`] is set:
@@ -1581,7 +1581,7 @@ pub struct EncryptedTagPreamble {
     /// actually ciphertext (vs in-the-clear with the SE wrapper).
     pub full_encryption: bool,
     /// Selective-encryption per-tag indicator. Always `true` for
-    /// non-selective encryption; for `"SE"`, the UB[1] EncryptedAU bit.
+    /// non-selective encryption; for `"SE"`, the `UB[1]` EncryptedAU bit.
     pub is_encrypted: bool,
     /// AES-CBC IV — present when [`Self::is_encrypted`] is true.
     pub iv: Option<[u8; 16]>,
@@ -1851,7 +1851,7 @@ pub fn video_codec_id_str(id: u8) -> String {
 ///
 /// * a legacy 4-bit `CodecID` value (E.4.3.1) — routed through
 ///   [`video_codec_id_str`];
-/// * a packed [FourCC] UI32 stamped via `makeFourCc()` — e.g.
+/// * a packed `FourCC` UI32 stamped via `makeFourCc()` — e.g.
 ///   `"av01" == 0x61763031 == 1_635_135_537` — routed through
 ///   [`crate::ex_video::fourcc_codec_id_str`] so it resolves to the
 ///   same `"av1"` / `"vp9"` / `"h265"` / … string the wire-side

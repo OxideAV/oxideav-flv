@@ -22,7 +22,7 @@
 //! - `modExDataSize` is encoded as `UI8 + 1` so a single byte can
 //!   express sizes 1..256. The escape (`0xFF` → `UI16 + 1`) extends the
 //!   range to 257..65_536 — see `decode_size`.
-//! - The trailer byte packs **two** UB[4]s: high nibble = the modifier
+//! - The trailer byte packs **two** `UB[4]`s: high nibble = the modifier
 //!   subtype identifier (`AudioPacketModExType` / `VideoPacketModExType`)
 //!   and low nibble = the next `AudioPacketType` / `VideoPacketType`
 //!   (which may itself be `ModEx`, chaining the loop).
@@ -37,8 +37,8 @@
 //!
 //! Values 1..13 are reserved-for-future, 14 and 15 are explicitly
 //! reserved. This parser surfaces them as
-//! [`AudioPacketModExType::Reserved(u8)`] /
-//! [`VideoPacketModExType::Reserved(u8)`] with the raw payload bytes
+//! [`AudioPacketModExType::Reserved(u8)`](crate::mod_ex::AudioPacketModExType::Reserved) /
+//! [`VideoPacketModExType::Reserved(u8)`](crate::mod_ex::VideoPacketModExType::Reserved) with the raw payload bytes
 //! preserved on the side via [`ModExEntry::raw`] so future-defined
 //! subtypes can be lifted without re-parsing the wire layer.
 //!
@@ -52,7 +52,7 @@
 
 use oxideav_core::{Error, Result};
 
-/// Audio-side ModEx subtype identifier (UB[4], high nibble of the
+/// Audio-side ModEx subtype identifier (`UB[4]`, high nibble of the
 /// trailer byte). The spec only defines `TimestampOffsetNano = 0`;
 /// every other value is captured as `Reserved(u8)` so future
 /// subtype additions surface without parser changes.
@@ -62,7 +62,7 @@ pub enum AudioPacketModExType {
     /// `0` — `TimestampOffsetNano`. The ModEx data carries a UI24
     /// nanosecond timestamp refinement (0..999_999 ns).
     TimestampOffsetNano,
-    /// Any other UB[4] value. Reserved (1..13) or formally reserved
+    /// Any other `UB[4]` value. Reserved (1..13) or formally reserved
     /// (14, 15) per the spec.
     Reserved(u8),
 }
@@ -75,7 +75,7 @@ impl AudioPacketModExType {
         }
     }
 
-    /// Raw UB[4] code stored on the wire (for round-trip / logging).
+    /// Raw `UB[4]` code stored on the wire (for round-trip / logging).
     pub fn raw(self) -> u8 {
         match self {
             Self::TimestampOffsetNano => 0,
@@ -93,7 +93,7 @@ pub enum VideoPacketModExType {
     /// `0` — `TimestampOffsetNano`. The ModEx data carries a UI24
     /// nanosecond timestamp refinement (0..999_999 ns).
     TimestampOffsetNano,
-    /// Any other UB[4] value.
+    /// Any other `UB[4]` value.
     Reserved(u8),
 }
 
@@ -129,7 +129,7 @@ pub enum ModExPayload {
     TimestampOffsetNano { offset_ns: u32 },
     /// Modifier subtype is reserved (or future). The wire payload is
     /// preserved on [`ModExEntry::raw`]; this variant carries the raw
-    /// UB[4] subtype code so callers can branch on it.
+    /// `UB[4]` subtype code so callers can branch on it.
     Reserved { subtype_raw: u8 },
 }
 
@@ -355,7 +355,7 @@ fn encode_size(out: &mut Vec<u8>, size: usize) -> Result<()> {
 ///   round-trips). The spec also caps `offset_ns` at 999_999 (one
 ///   millisecond minus one nanosecond per-message); values outside
 ///   `0..=999_999` are rejected.
-/// * `subtype_raw` MUST be in 0..=15 (the wire UB[4] range).
+/// * `subtype_raw` MUST be in 0..=15 (the wire `UB[4]` range).
 ///
 /// Round-tripping `walk` ∘ `emit` recovers the same entries +
 /// `total_offset_ns` accumulator, modulo the saturating-add behaviour
