@@ -13,7 +13,7 @@ keywords = ["multimedia", "flv", "flash", "container", "pure-rust"]
 categories = ["multimedia::video", "parser-implementations"]
 
 [dependencies]
-oxideav-core = "0.1"
+oxideav-core = "0.3"
 
 [[bench]]
 name = "long_file"
